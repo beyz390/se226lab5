@@ -1,0 +1,26 @@
+//question4
+
+#include <iostream>
+using namespace std;
+
+double alternatingSum(int n) {
+    if (n == 1) {
+        return 1.0;
+    }
+
+    if (n % 2 == 0) {
+        return alternatingSum(n - 1) - (1.0 / n);
+    } else {
+        return alternatingSum(n - 1) + (1.0 / n);
+    }
+}
+
+int main() {
+    int n;
+    cout << "Enter n: ";
+    cin >> n;
+
+    cout << "S_n = " << alternatingSum(n) << endl;
+
+    return 0;
+}

@@ -20,7 +20,7 @@ def exp_x(x, n):
 # Recursive logic:
 #  - The function first calls itself with (n-1) to compute previous terms.
 # - The base case is n == 1, where the first term (1) is added.
- #  Sign handling:
+#  Sign handling:
 #   - The sign of each term is determined by (-1)^(n+1).
 #  - If n is odd → term is positive
 #   - If n is even → term is negative
@@ -52,3 +52,6 @@ n = int(input("enter n: "))
 S = 0.0
 harmonic(n)
 print(f"S({n}) = {S}\n")
+
+
+

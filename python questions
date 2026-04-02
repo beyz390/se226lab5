@@ -1,0 +1,54 @@
+# question 1 
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+# question 2
+term = lambda x, n: (x ** n) / factorial(n)
+
+def exp_x(x, n):
+    total = 0
+    i = 0
+    while i < n:
+        total += term(x, i)
+        i += 1
+    return total
+
+# question 3
+
+# Recursive logic:
+#  - The function first calls itself with (n-1) to compute previous terms.
+# - The base case is n == 1, where the first term (1) is added.
+ #  Sign handling:
+#   - The sign of each term is determined by (-1)^(n+1).
+#  - If n is odd → term is positive
+#   - If n is even → term is negative
+
+#  The result is stored in a global variable S.
+#  The function does not return any value.
+
+S = 0.0
+
+def harmonic(n):
+    global S
+    if n == 1:
+        S += 1.0
+        return
+    harmonic(n - 1)
+    S += ((-1) ** (n + 1)) / n
+
+print("question 1: factorial")
+num = int(input("enter a non-negative integer: "))
+print(f"factorial({num}) = {factorial(num)}\n")
+
+print("question 2: e^x approximation")
+x = float(input("enter x: "))
+n = int(input("enter number of terms n: "))
+print(f"exp({x}) ≈ {exp_x(x, n)}\n")
+
+print("question 3: alternating harmonic series ===")
+n = int(input("enter n: "))
+S = 0.0
+harmonic(n)
+print(f"S({n}) = {S}\n")
